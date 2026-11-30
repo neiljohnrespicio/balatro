@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Balatro Zero-to-Hero Interactive Guide</title>
+<style>
+  :root {
+    --bg-dark: #141b24;
+    --bg-felt: #1e3b2e;
+    --bg-card-panel: #1c2530;
+    --border-subtle: #2f3e52;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --chip-blue: #009dff;
+    --chip-dark: #005b96;
+    --mult-red: #ff4c40;
+    --mult-dark: #9e1b14;
+    --gold: #f5b041;
+    --green-win: #2ecc71;
+    --suit-red: #e63946;
+    --suit-black: #1e293b;
+    --card-bg: #ffffff;
+    --card-selected: #fffbeb;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.55;
+    padding-bottom: 60px;
+  }
+
+  /* Header & Navigation */
+  header {
+    background: linear-gradient(135deg, #1b2838 0%, #0f172a 100%);
+    border-bottom: 2px solid var(--border-subtle);
+    padding: 20px 16px 14px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .badge-chips {
+    background: var(--chip-blue);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 0 var(--chip-dark);
+  }
+
+  .badge-mult {
+    background: var(--mult-red);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 0 var(--mult-dark);
+  }
+
+  header p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  nav.tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 12px 12px 4px;
+    justify-content: flex-start;
+    scrollbar-width: none;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+
+  @media (min-width: 720px) {
+    nav.tabs { justify-content: center; }
+  }
+
+  .tab-btn {
+    background: var(--bg-card-panel);
+    color: var(--text-muted);
+    border: 1px solid var(--border-subtle);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+
+  .tab-btn.active {
+    background: var(--gold);
+    color: #111827;
+    border-color: var(--gold);
+    transform: translateY(-1px);
+  }
+
+  /* Main Container */
+  main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  .section {
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+  .section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cards & Boxes */
+  .panel {
+    background: var(--bg-card-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  }
+
+  .panel h2 {
+    font-size: 1.2rem;
+    color: var(--gold);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .panel h3 {
+    font-size: 1rem;
+    color: #e2e8f0;
+    margin: 14px 0 6px;
+  }
+
+  .panel p {
+    font-size: 0.95rem;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+  }
+
+  .callout {
+    background: rgba(0, 157, 255, 0.1);
+    border-left: 4px solid var(--chip-blue);
+    padding: 12px 14px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0;
+    font-size: 0.92rem;
+  }
+
+  .callout.red {
+    background: rgba(255, 76, 64, 0.1);
+    border-left-color: var(--mult-red);
+  }
+
+  .callout.gold {
+    background: rgba(245, 176, 65, 0.12);
+    border-left-color: var(--gold);
+  }
+
+  /* Step-by-step Deck Anatomy */
+  .anatomy-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  @media (min-width: 600px) {
+    .anatomy-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .anatomy-item {
+    background: #131a22;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .suit-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+
+  .suit-pill {
+    background: #fff;
+    color: #111;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .suit-pill.red { color: var(--suit-red); }
+
+  /* Interactive Hand Explorer */
+  .hand-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .hand-choice {
+    background: #131a22;
+    border: 1px solid var(--border-subtle);
+    color: var(--text-main);
+    padding: 10px 8px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.15s;
+  }
+
+  .hand-choice:hover { border-color: var(--chip-blue); }
+  .hand-choice.active {
+    background: var(--chip-blue);
+    border-color: #60c5ff;
+    color: #fff;
+  }
+
+  .hand-display-box {
+    background: var(--bg-felt);
+    border: 2px solid #2d5a46;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  /* Playing Card Visuals */
+  .cards-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0;
+  }
+
+  .playing-card {
+    width: 62px;
+    height: 88px;
+    background: var(--card-bg);
+    border-radius: 8px;
+    border: 2px solid #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 5px 6px;
+    font-weight: 900;
+    color: var(--suit-black);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.35);
+    user-select: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    position: relative;
+  }
+
+  @media (min-width: 500px) {
+    .playing-card {
+      width: 72px;
+      height: 102px;
+      padding: 6px 8px;
+    }
+  }
+
+  .playing-card.red { color: var(--suit-red); }
+  .playing-card.selected {
+    transform: translateY(-14px);
+    border-color: var(--gold);
+    background: var(--card-selected);
+    box-shadow: 0 10px 16px rgba(245, 176, 65, 0.35);
+  }
+  .playing-card.dimmed {
+    opacity: 0.45;
+  }
+
+  .card-top {
+    font-size: 0.95rem;
+    line-height: 1;
+    text-align: left;
+  }
+  .card-center {
+    font-size: 1.5rem;
+    line-height: 1;
+    text-align: center;
+  }
+  .card-chip-tag {
+    font-size: 0.65rem;
+    background: #e2e8f0;
+    color: #334155;
+    border-radius: 4px;
+    padding: 1px 3px;
+    text-align: center;
+  }
+
+  /* Score Formula Box */
+  .score-equation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 14px 0;
+    background: #111827;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .score-box {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 900;
+    font-size: 1.15rem;
+    min-width: 85px;
+    text-align: center;
+  }
+  .score-box.chips { background: var(--chip-blue); box-shadow: 0 3px 0 var(--chip-dark); }
+  .score-box.mult { background: var(--mult-red); box-shadow: 0 3px 0 var(--mult-dark); }
+  .score-box.total { background: #1e293b; border: 2px solid var(--gold); color: var(--gold); }
+
+  .score-label {
+    display: block;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    opacity: 0.9;
+  }
+
+  /* Interactive Sandbox */
+  .sandbox-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #111827;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .stat-pill {
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .stat-pill span { color: var(--gold); font-size: 1rem; }
+
+  .joker-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .joker-card {
+    background: linear-gradient(145deg, #273445, #1a222d);
+    border: 2px solid #475569;
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+    transition: 0.15s;
+    text-align: left;
+  }
+  .joker-card.active {
+    border-color: var(--gold);
+    background: linear-gradient(145deg, #3b301c, #1f242d);
+    box-shadow: 0 0 12px rgba(245, 176, 65, 0.25);
+  }
+  .joker-title {
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: var(--gold);
+    display: flex;
+    justify-content: space-between;
+  }
+  .joker-desc {
+    font-size: 0.75rem;
+    color: #cbd5e1;
+    margin-top: 4px;
+  }
+
+  .action-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+
+  button.btn {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    color: #fff;
+    transition: transform 0.1s;
+  }
+  button.btn:active { transform: scale(0.97); }
+  button.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .btn-play { background: var(--chip-blue); box-shadow: 0 3px 0 var(--chip-dark); }
+  .btn-discard { background: var(--mult-red); box-shadow: 0 3px 0 var(--mult-dark); }
+  .btn-reset { background: #475569; box-shadow: 0 3px 0 #1e293b; }
+
+  /* Quiz styles */
+  .quiz-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #131a22;
+    border: 1px solid var(--border-subtle);
+    color: var(--text-main);
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .quiz-option:hover { border-color: var(--gold); }
+  .quiz-option.correct { background: rgba(46, 204, 113, 0.2); border-color: var(--green-win); }
+  .quiz-option.wrong { background: rgba(255, 76, 64, 0.2); border-color: var(--mult-red); }
+
+  .glossary-list dt {
+    font-weight: 800;
+    color: var(--gold);
+    margin-top: 12px;
+  }
+  .glossary-list dd {
+    color: #cbd5e1;
+    font-size: 0.92rem;
+    margin-left: 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #263344;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🃏 Balatro Beginner's Guide <span class="badge-chips">Chips</span> × <span class="badge-mult">Mult</span></h1>
+  <p>Zero card-game experience needed. Learn by tapping & playing.</p>
+  <nav class="tabs" id="nav-tabs">
+    <button class="tab-btn active" data-tab="basics">1. Zero-Knowledge Basics</button>
+    <button class="tab-btn" data-tab="hands">2. Card Combos (Hands)</button>
+    <button class="tab-btn" data-tab="math">3. How Scoring Works</button>
+    <button class="tab-btn" data-tab="sandbox">4. Play Mini-Balatro</button>
+    <button class="tab-btn" data-tab="shop">5. Jokers & Survival Tips</button>
+  </nav>
+</header>
+
+<main>
+  <!-- TAB 1: ZERO-KNOWLEDGE BASICS -->
+  <section id="basics" class="section active">
+    <div class="panel">
+      <h2>🎯 What Is Balatro in Plain English?</h2>
+      <p>Even though Balatro uses regular playing cards, <strong>you are NOT gambling against other people</strong>. It is a single-player puzzle and score-attack game.</p>
+      <div class="callout gold">
+        <strong>Your #1 Goal:</strong> Pick up to <strong>5 cards</strong> from your hand to form a pattern (called a "Poker Hand") to beat a target score before you run out of turns. Then buy rule-breaking <strong>Joker cards</strong> to multiply your points into the millions!
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>🂡 Step 0: What Is Inside a Deck of Cards?</h2>
+      <p>Never played cards before? A standard deck has <strong>52 cards</strong>. Every single card has just two traits: a <strong>Rank</strong> (how big it is) and a <strong>Suit</strong> (its symbol/color).</p>
+      
+      <div class="anatomy-grid">
+        <div class="anatomy-item">
+          <h3>1. The 13 Ranks (Lowest to Highest)</h3>
+          <p style="font-size:0.88rem;">Numbers go from <strong>2</strong> up to <strong>10</strong>. After 10 come the 3 "Face Cards" and the Ace:</p>
+          <p style="font-weight:800; color:var(--gold); font-size:0.9rem;">2, 3, 4, 5, 6, 7, 8, 9, 10 → J (Jack) → Q (Queen) → K (King) → A (Ace)</p>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0;">• Number cards give their exact number in points.<br>• J, Q, K all give <strong>10 points</strong>.<br>• Ace (A) is the strongest and gives <strong>11 points</strong>.</p>
+        </div>
+
+        <div class="anatomy-item">
+          <h3>2. The 4 Suits (Symbols)</h3>
+          <p style="font-size:0.88rem;">Every rank comes in 4 shapes. Suits do <strong>not</strong> outrank each other—they are just used for color/shape matching:</p>
+          <div class="suit-row">
+            <span class="suit-pill">♠ Spades</span>
+            <span class="suit-pill red">♥ Hearts</span>
+            <span class="suit-pill">♣ Clubs</span>
+            <span class="suit-pill red">♦ Diamonds</span>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:8px; margin-bottom:0;">Example: There is a 7 of Spades, 7 of Hearts, 7 of Clubs, and 7 of Diamonds.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>🔄 How a Round Works</h2>
+      <p>1. You are given a <strong>Target Score</strong> to beat (called a <strong>Blind</strong>).<br>
+         2. You draw <strong>8 cards</strong> from your deck.<br>
+         3. You have limited <strong>Hands</strong> (turns to score points) and limited <strong>Discards</strong> (turns to throw away unwanted cards and draw new ones).<br>
+         4. Select <strong>1 to 5 cards</strong> and tap <strong>Play Hand</strong> to score points. Reach the target score to win cash and visit the Shop!</p>
+      <div class="callout">
+        <strong>Pro Tip for Beginners:</strong> Even if you only need 2 cards to make a Pair, you can select up to 3 extra "junk" cards alongside them when you hit Play Hand. Those extra cards won't score, so it acts like a free discard!
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: CARD COMBOS (POKER HANDS) -->
+  <section id="hands" class="section">
+    <div class="panel">
+      <h2>🃏 Interactive Combo Guide (Poker Hands)</h2>
+      <p>Tap any combo below to see what it looks like and how many base points it gives. Higher combos give way more points!</p>
+      
+      <div class="hand-selector" id="hand-buttons"></div>
+
+      <div class="hand-display-box" id="hand-preview">
+        <h3 id="preview-title" style="color:var(--gold); font-size:1.25rem; margin-top:0;">Pair</h3>
+        <p id="preview-desc" style="color:#fff; font-size:0.95rem;">Two cards with the exact same number or letter.</p>
+        <div class="cards-row" id="preview-cards"></div>
+        <div class="score-equation">
+          <div class="score-box chips"><span class="score-label">Base Chips</span><span id="preview-chips">10</span></div>
+          <div style="font-weight:900; font-size:1.3rem;">×</div>
+          <div class="score-box mult"><span class="score-label">Base Mult</span><span id="preview-mult">2</span></div>
+        </div>
+        <p id="preview-tip" style="font-size:0.85rem; color:#a7f3d0; margin-bottom:0;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: HOW SCORING WORKS -->
+  <section id="math" class="section">
+    <div class="panel">
+      <h2>🧮 The Golden Formula: Chips × Mult</h2>
+      <p>Every single score in Balatro comes from multiplying two numbers together:</p>
+      
+      <div class="score-equation">
+        <div class="score-box chips"><span class="score-label">Blue Number</span>CHIPS</div>
+        <div style="font-weight:900; font-size:1.5rem;">×</div>
+        <div class="score-box mult"><span class="score-label">Red Number</span>MULT</div>
+        <div style="font-weight:900; font-size:1.5rem;">=</div>
+        <div class="score-box total"><span class="score-label">Round Points</span>SCORE</div>
+      </div>
+
+      <h3>Step-by-Step Example:</h3>
+      <p>Suppose you play a <strong>Pair of Kings</strong> (K♠ and K♥):</p>
+      <p>1. <strong>Base Combo Value:</strong> A Pair starts at <span class="badge-chips">10 Chips</span> × <span class="badge-mult">2 Mult</span>.<br>
+         2. <strong>Add Card Values:</strong> Each King adds <strong>+10 Chips</strong>. (10 + 10 + 10 = <span class="badge-chips">30 Chips</span>).<br>
+         3. <strong>Joker Bonuses:</strong> Suppose you own a Joker that gives <span class="badge-mult">+4 Mult</span>. Your Mult becomes 2 + 4 = <span class="badge-mult">6 Mult</span>.<br>
+         4. <strong>Final Calculation:</strong> 30 × 6 = <strong>180 Points!</strong></p>
+
+      <div class="callout red">
+        <strong>Crucial Secret (+Mult vs ×Mult):</strong><br>
+        • <strong>+4 Mult</strong> <em>adds</em> 4 to your red number (e.g., 10 + 4 = 14).<br>
+        • <strong>×2 Mult</strong> <em>multiplies</em> your red number (e.g., 10 × 2 = 20).<br>
+        Always put <strong>+Mult Jokers on the LEFT</strong> and <strong>×Mult Jokers on the RIGHT</strong> so the game adds first and multiplies second!
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>🧠 Quick Check: Test Your Understanding</h2>
+      <p id="quiz-question" style="font-weight:700; color:#fff;">You play a Pair of 5s (Base: 10 Chips × 2 Mult). Each 5 gives +5 Chips. You have a Joker that gives +3 Mult. What is your total score?</p>
+      <div id="quiz-options">
+        <button class="quiz-option" onclick="checkQuiz(this, false)">A) 50 points (25 Chips × 2 Mult)</button>
+        <button class="quiz-option" onclick="checkQuiz(this, true)">B) 100 points (20 Chips × 5 Mult)</button>
+        <button class="quiz-option" onclick="checkQuiz(this, false)">C) 60 points (20 Chips × 3 Mult)</button>
+      </div>
+      <p id="quiz-feedback" style="font-weight:700; margin-top:8px; margin-bottom:0;"></p>
+    </div>
+  </section>
+
+  <!-- TAB 4: INTERACTIVE MINI-BALATRO SANDBOX -->
+  <section id="sandbox" class="section">
+    <div class="panel">
+      <h2>🎮 Practice Table: Beat the 300-Point Blind!</h2>
+      <p style="font-size:0.88rem;">Tap up to <strong>5 cards</strong> to select them, toggle Jokers on/off to see how they boost your math, and beat <strong>300 points</strong>!</p>
+
+      <div class="sandbox-status">
+        <div class="stat-pill">Target: <span id="sb-target">300</span></div>
+        <div class="stat-pill">Your Score: <span id="sb-score" style="color:var(--green-win);">0</span></div>
+        <div class="stat-pill">Hands: <span id="sb-hands">3</span></div>
+        <div class="stat-pill">Discards: <span id="sb-discards">3</span></div>
+      </div>
+
+      <p style="font-size:0.8rem; color:var(--gold); font-weight:700; margin-bottom:6px;">ACTIVE JOKERS (Tap to toggle):</p>
+      <div class="joker-bar" id="sb-jokers">
+        <div class="joker-card active" data-joker="jolly" onclick="toggleJoker(this)">
+          <div class="joker-title"><span>🤡 Jolly Joker</span><span>+8 Mult</span></div>
+          <div class="joker-desc">+8 Mult if played hand contains a Pair.</div>
+        </div>
+        <div class="joker-card active" data-joker="greedy" onclick="toggleJoker(this)">
+          <div class="joker-title"><span>♦ Greedy Joker</span><span>+3 Mult</span></div>
+          <div class="joker-desc">Each scored Diamond card gives +3 Mult.</div>
+        </div>
+        <div class="joker-card" data-joker="banner" onclick="toggleJoker(this)">
+          <div class="joker-title"><span>🚩 Banner</span><span>+30 Chips</span></div>
+          <div class="joker-desc">+30 Chips for each remaining Discard.</div>
+        </div>
+      </div>
+
+      <div class="hand-display-box">
+        <div style="font-weight:800; font-size:1.05rem; color:var(--gold);" id="sb-detected-hand">Select 1 to 5 cards below</div>
+        <div class="score-equation" style="margin:10px 0;">
+          <div class="score-box chips"><span class="score-label">Chips</span><span id="sb-live-chips">0</span></div>
+          <div style="font-weight:900;">×</div>
+          <div class="score-box mult"><span class="score-label">Mult</span><span id="sb-live-mult">0</span></div>
+          <div style="font-weight:900;">=</div>
+          <div class="score-box total"><span class="score-label">Hand Score</span><span id="sb-live-total">0</span></div>
+        </div>
+
+        <div class="cards-row" id="sb-hand-cards"></div>
+
+        <div class="action-buttons">
+          <button class="btn btn-play" id="btn-play-hand" onclick="playSandboxHand()" disabled>Play Hand</button>
+          <button class="btn btn-discard" id="btn-discard-hand" onclick="discardSandboxHand()" disabled>Discard</button>
+          <button class="btn btn-reset" onclick="initSandbox()">New Round</button>
+        </div>
+        <p id="sb-message" style="margin-top:12px; font-weight:700; color:#fff; margin-bottom:0;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: SHOP & BEGINNER SURVIVAL TIPS -->
+  <section id="shop" class="section">
+    <div class="panel">
+      <h2>🛒 Between Rounds: What to Buy in the Shop</h2>
+      <p>After beating a Blind, you spend your earned cash ($) on power-ups:</p>
+      <dl class="glossary-list">
+        <dt>🤡 Jokers (Up to 5 slots)</dt>
+        <dd>The heart of your build. Aim for <strong>1 Chip Joker</strong>, <strong>2 +Mult Jokers</strong>, and <strong>1 or 2 ×Mult Jokers</strong>.</dd>
+
+        <dt>🪐 Planet Cards (Celestial Packs)</dt>
+        <dd>Permanently level up a specific hand type (e.g., Jupiter upgrades <em>Flush</em> so every future Flush starts with higher base Chips and Mult).</dd>
+
+        <dt>🔮 Tarot Cards (Arcana Packs)</dt>
+        <dd>Modify the cards in your deck—change their suits, turn them into Gold cards for cash, or Glass cards that double your Mult.</dd>
+
+        <dt>💰 Interest (Save Your Money!)</dt>
+        <dd>For every <strong>$5</strong> you hold onto at the end of a round, the game pays you <strong>$1 extra interest</strong> (up to $5 free cash per round at $25). Don't spend down to $0 unless you are about to lose!</dd>
+      </dl>
+    </div>
+
+    <div class="panel">
+      <h2>🏆 4 Golden Rules to Win Your First Run</h2>
+      <p><strong>1. Beat Round 1 in One Shot:</strong> Look for a <em>Flush</em> (5 same symbols), a <em>Straight</em> (5 numbers in a row), or a <em>Full House</em>. Winning in 1 hand saves you extra cash.</p>
+      <p><strong>2. Don't Skip Blinds Early:</strong> Skipping a round gives a small reward tag, but you miss out on round money and seeing a Shop. Shops win games.</p>
+      <p><strong>3. Pick One Main Hand & Upgrade It:</strong> If you find Jokers that reward Pairs or Flushes, buy Planet cards for that exact hand so it scales up.</p>
+      <p><strong>4. Read the Boss Blind Before Playing:</strong> Every 3rd round is a Boss with a trick (e.g., "All Heart cards are debuffed" or "Must play 5 cards"). Check it early so you aren't caught off guard!</p>
+    </div>
+  </section>
+</main>
+
+<script>
+  // --- TAB NAVIGATION ---
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // --- COMBO EXPLORER DATA ---
+  const pokerHands = [
+    {
+      name: "High Card",
+      chips: 5,
+      mult: 1,
+      desc: "When your cards don't match at all, only your single highest card scores.",
+      tip: "Weak early on, but strong later if you upgrade it with Pluto Planet cards!",
+      cards: [
+        { r: "A", s: "♠", c: "+11", active: true },
+        { r: "9", s: "♥", c: "0", active: false },
+        { r: "6", s: "♦", c: "0", active: false },
+        { r: "4", s: "♣", c: "0", active: false },
+        { r: "2", s: "♠", c: "0", active: false }
+      ]
+    },
+    {
+      name: "Pair",
+      chips: 10,
+      mult: 2,
+      desc: "Two cards with the exact same rank (suits don't matter).",
+      tip: "Super reliable and easy to draw every turn.",
+      cards: [
+        { r: "K", s: "♠", c: "+10", active: true },
+        { r: "K", s: "♥", c: "+10", active: true },
+        { r: "7", s: "♦", c: "0", active: false },
+        { r: "3", s: "♣", c: "0", active: false }
+      ]
+    },
+    {
+      name: "Two Pair",
+      chips: 20,
+      mult: 2,
+      desc: "Two different pairs of matching ranks.",
+      tip: "Great early-game hand—4 cards score chips instead of 2!",
+      cards: [
+        { r: "Q", s: "♥", c: "+10", active: true },
+        { r: "Q", s: "♣", c: "+10", active: true },
+        { r: "8", s: "♠", c: "+8", active: true },
+        { r: "8", s: "♦", c: "+8", active: true }
+      ]
+    },
+    {
+      name: "Three of a Kind",
+      chips: 30,
+      mult: 3,
+      desc: "Three cards of the exact same rank.",
+      tip: "Strong base Mult (×3). Can evolve into a Full House or Four of a Kind.",
+      cards: [
+        { r: "10", s: "♠", c: "+10", active: true },
+        { r: "10", s: "♥", c: "+10", active: true },
+        { r: "10", s: "♦", c: "+10", active: true }
+      ]
+    },
+    {
+      name: "Straight",
+      chips: 30,
+      mult: 4,
+      desc: "Five cards in consecutive numerical order (e.g., 5-6-7-8-9). Suits can mix.",
+      tip: "Ace can be high (10-J-Q-K-A) or low (A-2-3-4-5), but cannot wrap around (K-A-2).",
+      cards: [
+        { r: "5", s: "♠", c: "+5", active: true },
+        { r: "6", s: "♥", c: "+6", active: true },
+        { r: "7", s: "♦", c: "+7", active: true },
+        { r: "8", s: "♣", c: "+8", active: true },
+        { r: "9", s: "♠", c: "+9", active: true }
+      ]
+    },
+    {
+      name: "Flush",
+      chips: 35,
+      mult: 4,
+      desc: "Any five cards that share the exact same symbol (suit). Numbers don't matter.",
+      tip: "Beginner's best friend! Easy to hunt using discards and easily beats Ante 1.",
+      cards: [
+        { r: "A", s: "♥", c: "+11", active: true },
+        { r: "J", s: "♥", c: "+10", active: true },
+        { r: "8", s: "♥", c: "+8", active: true },
+        { r: "4", s: "♥", c: "+4", active: true },
+        { r: "2", s: "♥", c: "+2", active: true }
+      ]
+    },
+    {
+      name: "Full House",
+      chips: 40,
+      mult: 4,
+      desc: "A Three of a Kind PLUS a Pair in the same 5-card hand.",
+      tip: "All 5 cards score! A high Full House scores over 300 points with zero Jokers.",
+      cards: [
+        { r: "K", s: "♠", c: "+10", active: true },
+        { r: "K", s: "♦", c: "+10", active: true },
+        { r: "K", s: "♣", c: "+10", active: true },
+        { r: "9", s: "♥", c: "+9", active: true },
+        { r: "9", s: "♠", c: "+9", active: true }
+      ]
+    },
+    {
+      name: "Four of a Kind",
+      chips: 60,
+      mult: 7,
+      desc: "Four cards of the exact same rank.",
+      tip: "Massive jump to ×7 base Mult. Use Tarot cards to duplicate your favorite rank!",
+      cards: [
+        { r: "A", s: "♠", c: "+11", active: true },
+        { r: "A", s: "♥", c: "+11", active: true },
+        { r: "A", s: "♦", c: "+11", active: true },
+        { r: "A", s: "♣", c: "+11", active: true }
+      ]
+    },
+    {
+      name: "Straight Flush",
+      chips: 100,
+      mult: 8,
+      desc: "Five cards in consecutive order AND all of the exact same suit.",
+      tip: "A-K-Q-J-10 of the same suit is called a Royal Flush (same massive score!).",
+      cards: [
+        { r: "6", s: "♠", c: "+6", active: true },
+        { r: "7", s: "♠", c: "+7", active: true },
+        { r: "8", s: "♠", c: "+8", active: true },
+        { r: "9", s: "♠", c: "+9", active: true },
+        { r: "10", s: "♠", c: "+10", active: true }
+      ]
+    }
+  ];
+
+  const handButtonsContainer = document.getElementById('hand-buttons');
+  pokerHands.forEach((hand, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'hand-choice' + (idx === 1 ? ' active' : '');
+    btn.textContent = hand.name;
+    btn.onclick = () => selectHandPreview(idx, btn);
+    handButtonsContainer.appendChild(btn);
+  });
+
+  function selectHandPreview(idx, btnEl) {
+    document.querySelectorAll('.hand-choice').forEach(b => b.classList.remove('active'));
+    btnEl.classList.add('active');
+    const h = pokerHands[idx];
+    document.getElementById('preview-title').textContent = h.name;
+    document.getElementById('preview-desc').textContent = h.desc;
+    document.getElementById('preview-chips').textContent = h.chips;
+    document.getElementById('preview-mult').textContent = h.mult;
+    document.getElementById('preview-tip').textContent = "💡 " + h.tip;
+
+    const cardsContainer = document.getElementById('preview-cards');
+    cardsContainer.innerHTML = '';
+    h.cards.forEach(c => {
+      const isRed = (c.s === '♥' || c.s === '♦');
+      const div = document.createElement('div');
+      div.className = `playing-card ${isRed ? 'red' : ''} ${c.active ? '' : 'dimmed'}`;
+      div.innerHTML = `
+        <div class="card-top">${c.r}${c.s}</div>
+        <div class="card-center">${c.s}</div>
+        <div class="card-chip-tag">${c.active ? c.c + ' Chips' : 'Unscored'}</div>
+      `;
+      cardsContainer.appendChild(div);
+    });
+  }
+  selectHandPreview(1, handButtonsContainer.children[1]);
+
+  // --- QUIZ LOGIC ---
+  function checkQuiz(btn, isCorrect) {
+    const fb = document.getElementById('quiz-feedback');
+    document.querySelectorAll('.quiz-option').forEach(o => {
+      o.classList.remove('correct', 'wrong');
+    });
+    if (isCorrect) {
+      btn.classList.add('correct');
+      fb.style.color = '#2ecc71';
+      fb.textContent = "✅ Spot on! Base 10 Chips + 5 + 5 = 20 Chips. Base 2 Mult + 3 = 5 Mult. 20 × 5 = 100 points!";
+    } else {
+      btn.classList.add('wrong');
+      fb.style.color = '#ff4c40';
+      fb.textContent = "❌ Not quite! Add the two 5s to the 10 base Chips (20), add +3 to the 2 base Mult (5), then multiply 20 × 5.";
+    }
+  }
+
+  // --- INTERACTIVE SANDBOX ENGINE ---
+  const suits = ['♠', '♥', '♣', '♦'];
+  const ranks = [
+    { label: '2', val: 2, chips: 2 },
+    { label: '3', val: 3, chips: 3 },
+    { label: '4', val: 4, chips: 4 },
+    { label: '5', val: 5, chips: 5 },
+    { label: '6', val: 6, chips: 6 },
+    { label: '7', val: 7, chips: 7 },
+    { label: '8', val: 8, chips: 8 },
+    { label: '9', val: 9, chips: 9 },
+    { label: '10', val: 10, chips: 10 },
+    { label: 'J', val: 11, chips: 10 },
+    { label: 'Q', val: 12, chips: 10 },
+    { label: 'K', val: 13, chips: 10 },
+    { label: 'A', val: 14, chips: 11 }
+  ];
+
+  let deck = [];
+  let hand = [];
+  let selectedIndices = new Set();
+  let sbScore = 0;
+  let sbHands = 3;
+  let sbDiscards = 3;
+  const sbTarget = 300;
+  let activeJokers = { jolly: true, greedy: true, banner: false };
+
+  function buildDeck() {
+    deck = [];
+    for (let s of suits) {
+      for (let r of ranks) {
+        deck.push({ suit: s, rank: r.label, val: r.val, chips: r.chips });
+      }
+    }
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+  }
+
+  function drawToEight() {
+    while (hand.length < 8 && deck.length > 0) {
+      hand.push(deck.pop());
+    }
+    hand.sort((a, b) => b.val - a.val);
+  }
+
+  function evaluateHand(cards) {
+    if (cards.length === 0) return null;
+    const sorted = [...cards].sort((a, b) => a.val - b.val);
+    const counts = {};
+    sorted.forEach(c => { counts[c.val] = (counts[c.val] || 0) + 1; });
+    const countGroups = Object.entries(counts)
+      .map(([val, cnt]) => ({ val: Number(val), cnt }))
+      .sort((a, b) => b.cnt - a.cnt || b.val - a.val);
+
+    const isFlush = cards.length === 5 && cards.every(c => c.suit === cards[0].suit);
+    let isStraight = false;
+    if (cards.length === 5) {
+      const vals = sorted.map(c => c.val);
+      const uniqueVals = [...new Set(vals)];
+      if (uniqueVals.length === 5) {
+        if (vals[4] - vals[0] === 4) isStraight = true;
+        if (vals.join(',') === '2,3,4,5,14') isStraight = true; // Ace-low straight
+      }
+    }
+
+    let name = "High Card", baseChips = 5, baseMult = 1, scoredCards = [];
+    let hasPair = false;
+
+    if (isStraight && isFlush) {
+      name = "Straight Flush"; baseChips = 100; baseMult = 8; scoredCards = cards;
+    } else if (countGroups[0].cnt === 4) {
+      name = "Four of a Kind"; baseChips = 60; baseMult = 7; hasPair = true;
+      scoredCards = cards.filter(c => c.val === countGroups[0].val);
+    } else if (countGroups[0].cnt === 3 && countGroups[1]?.cnt === 2) {
+      name = "Full House"; baseChips = 40; baseMult = 4; hasPair = true;
+      scoredCards = cards;
+    } else if (isFlush) {
+      name = "Flush"; baseChips = 35; baseMult = 4; scoredCards = cards;
+    } else if (isStraight) {
+      name = "Straight"; baseChips = 30; baseMult = 4; scoredCards = cards;
+    } else if (countGroups[0].cnt === 3) {
+      name = "Three of a Kind"; baseChips = 30; baseMult = 3; hasPair = true;
+      scoredCards = cards.filter(c => c.val === countGroups[0].val);
+    } else if (countGroups[0].cnt === 2 && countGroups[1]?.cnt === 2) {
+      name = "Two Pair"; baseChips = 20; baseMult = 2; hasPair = true;
+      scoredCards = cards.filter(c => c.val === countGroups[0].val || c.val === countGroups[1].val);
+    } else if (countGroups[0].cnt === 2) {
+      name = "Pair"; baseChips = 10; baseMult = 2; hasPair = true;
+      scoredCards = cards.filter(c => c.val === countGroups[0].val);
+    } else {
+      name = "High Card"; baseChips = 5; baseMult = 1;
+      scoredCards = [sorted[sorted.length - 1]];
+    }
+
+    let totalChips = baseChips + scoredCards.reduce((sum, c) => sum + c.chips, 0);
+    let totalMult = baseMult;
+
+    // Apply Active Jokers
+    if (activeJokers.jolly && hasPair) totalMult += 8;
+    if (activeJokers.greedy) {
+      const diamondCount = scoredCards.filter(c => c.suit === '♦').length;
+      totalMult += diamondCount * 3;
+    }
+    if (activeJokers.banner) {
+      totalChips += sbDiscards * 30;
+    }
+
+    return { name, totalChips, totalMult, totalScore: totalChips * totalMult };
+  }
+
+  function toggleJoker(el) {
+    const key = el.dataset.joker;
+    activeJokers[key] = !activeJokers[key];
+    el.classList.toggle('active', activeJokers[key]);
+    updateSandboxPreview();
+  }
+
+  function renderSandboxCards() {
+    const container = document.getElementById('sb-hand-cards');
+    container.innerHTML = '';
+    hand.forEach((c, idx) => {
+      const isRed = (c.suit === '♥' || c.suit === '♦');
+      const div = document.createElement('div');
+      div.className = `playing-card ${isRed ? 'red' : ''} ${selectedIndices.has(idx) ? 'selected' : ''}`;
+      div.innerHTML = `
+        <div class="card-top">${c.rank}${c.suit}</div>
+        <div class="card-center">${c.suit}</div>
+        <div class="card-chip-tag">+${c.chips}</div>
+      `;
+      div.onclick = () => {
+        if (sbHands <= 0 || sbScore >= sbTarget) return;
+        if (selectedIndices.has(idx)) {
+          selectedIndices.delete(idx);
+        } else if (selectedIndices.size < 5) {
+          selectedIndices.add(idx);
+        }
+        renderSandboxCards();
+        updateSandboxPreview();
+      };
+      container.appendChild(div);
+    });
+  }
+
+  function updateSandboxPreview() {
+    document.getElementById('sb-score').textContent = sbScore;
+    document.getElementById('sb-hands').textContent = sbHands;
+    document.getElementById('sb-discards').textContent = sbDiscards;
+
+    const selectedCards = [...selectedIndices].map(i => hand[i]);
+    const playBtn = document.getElementById('btn-play-hand');
+    const discBtn = document.getElementById('btn-discard-hand');
+
+    const gameOver = (sbHands <= 0 || sbScore >= sbTarget);
+    playBtn.disabled = gameOver || selectedCards.length === 0;
+    discBtn.disabled = gameOver || selectedCards.length === 0 || sbDiscards <= 0;
+
+    const evalRes = evaluateHand(selectedCards);
+    if (!evalRes) {
+      document.getElementById('sb-detected-hand').textContent = "Select 1 to 5 cards below";
+      document.getElementById('sb-live-chips').textContent = "0";
+      document.getElementById('sb-live-mult').textContent = "0";
+      document.getElementById('sb-live-total').textContent = "0";
+    } else {
+      document.getElementById('sb-detected-hand').textContent = evalRes.name;
+      document.getElementById('sb-live-chips').textContent = evalRes.totalChips;
+      document.getElementById('sb-live-mult').textContent = evalRes.totalMult;
+      document.getElementById('sb-live-total').textContent = evalRes.totalScore;
+    }
+  }
+
+  function playSandboxHand() {
+    const selectedCards = [...selectedIndices].map(i => hand[i]);
+    const res = evaluateHand(selectedCards);
+    if (!res) return;
+
+    sbScore += res.totalScore;
+    sbHands--;
+
+    // Remove played cards and draw new ones
+    hand = hand.filter((_, idx) => !selectedIndices.has(idx));
+    selectedIndices.clear();
+    drawToEight();
+    renderSandboxCards();
+    updateSandboxPreview();
+
+    const msg = document.getElementById('sb-message');
+    if (sbScore >= sbTarget) {
+      msg.style.color = '#2ecc71';
+      msg.textContent = `🎉 BLIND DEFEATED! You scored ${sbScore} points with ${sbHands} hand(s) left! Tap "New Round" to play again.`;
+    } else if (sbHands <= 0) {
+      msg.style.color = '#ff4c40';
+      msg.textContent = `💀 Out of hands! You reached ${sbScore} / ${sbTarget} points. Tap "New Round" to try again!`;
+    } else {
+      msg.style.color = '#cbd5e1';
+      msg.textContent = `Played ${res.name} for +${res.totalScore} points!`;
+    }
+  }
+
+  function discardSandboxHand() {
+    if (sbDiscards <= 0 || selectedIndices.size === 0) return;
+    sbDiscards--;
+    hand = hand.filter((_, idx) => !selectedIndices.has(idx));
+    selectedIndices.clear();
+    drawToEight();
+    renderSandboxCards();
+    updateSandboxPreview();
+    document.getElementById('sb-message').textContent = "Discarded cards and drew replacements.";
+  }
+
+  function initSandbox() {
+    sbScore = 0;
+    sbHands = 3;
+    sbDiscards = 3;
+    selectedIndices.clear();
+    document.getElementById('sb-message').textContent = "";
+    buildDeck();
+    hand = [];
+    drawToEight();
+    renderSandboxCards();
+    updateSandboxPreview();
+  }
+
+  initSandbox();
+</script>
+</body>
+</html>
